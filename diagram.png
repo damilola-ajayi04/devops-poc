@@ -1,0 +1,45 @@
+## Architecture Diagram
+
+                           ┌───────────────┐
+                           │   Internet    │
+                           └───────┬───────┘
+                                   │
+                                   │ HTTPS (443)
+                                   ▼
+        ┌─────────────────────────────────────────┐
+        │   Application Load Balancer (ALB)       │
+        │   DMZ / Public Subnet                   │
+        │   Internet-facing                       │
+        └───────────────────┬─────────────────────┘
+                            │
+                            │ App traffic only
+                            ▼
+        ┌─────────────────────────────────────────┐
+        │   Application EC2 Instance              │
+        │   Private Subnet (CDE)                  │
+        │   ❌ No Public IP                       │
+        └───────────────────┬─────────────────────┘
+                            │
+                            │ MySQL (3306)
+                            ▼
+        ┌─────────────────────────────────────────┐
+        │   Database EC2 (MySQL)                  │
+        │   Private Subnet (CDE)                  │
+        │   ❌ No Public IP                       │
+        └─────────────────────────────────────────┘
+
+
+        Outbound Only (No Inbound)
+        ─────────────────────────
+        ┌─────────────────────────────────────────┐
+        │   NAT Gateway                           │
+        │   Public Subnet                         │
+        │   ✅ Outbound Internet Access           │
+        │   ❌ No Inbound to CDE                  │
+        └─────────────────────────────────────────┘
+
+        Application EC2  ───────▶  NAT Gateway
+        (Outbound only)
+
+The diagram (`diagram.png`) illustrates the secure network segmentation used
+in this Proof of Concept.

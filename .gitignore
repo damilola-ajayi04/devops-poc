@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Local overrides
+terraform.tfvars
+
+# OS / editor
+.DS_Store
+.vscode/
